@@ -42,7 +42,8 @@ set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
 
 set(GCC_CPU ${CMAKE_SYSTEM_PROCESSOR})
-string(REPLACE "cortex-m85" "cortex-m55" GCC_CPU ${GCC_CPU})
+# BUGFIX: Typo?
+#string(REPLACE "cortex-m85" "cortex-m55" GCC_CPU ${GCC_CPU})
 
 # Compile options
 add_compile_options(
@@ -53,6 +54,11 @@ add_compile_options(
 
 # Compile defines
 add_compile_definitions("$<$<NOT:$<CONFIG:DEBUG>>:NDEBUG>")
+
+# BUGFIX: Unlike Clang and AC6, GCC doesn't define __ARM_ARCH_8_1M_MAIN__
+# automatically when "-mcpu=cortex-m55" or "-march=armv8.1-m.main" is
+# passed in.
+add_compile_definitions(__ARM_ARCH_8_1M_MAIN__)
 
 # Link options
 add_link_options(-mcpu=${GCC_CPU} -mthumb)

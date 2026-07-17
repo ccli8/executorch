@@ -970,9 +970,10 @@ class CustomBuild(build):
         cmake_build_args = [
             # Default build parallelism based on number of cores, but allow
             # overriding through the environment.
+            # BUGFIX: 'os.cpu_count() - 1' can cause invalid '-j0'.
             "-j{parallelism}".format(
                 parallelism=os.environ.get(
-                    "CMAKE_BUILD_PARALLEL_LEVEL", os.cpu_count() - 1
+                    "CMAKE_BUILD_PARALLEL_LEVEL", os.cpu_count()
                 )
             ),
             # CMAKE_BUILD_TYPE variable specifies the build type (configuration) for

@@ -12,6 +12,8 @@
 #include <string>
 #include <system_error>
 #include <vector>
+// BUGFIX
+#include <cstdint>
 
 #include "range.hpp"
 

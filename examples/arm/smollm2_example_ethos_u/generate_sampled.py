@@ -309,6 +309,14 @@ class FvpRunnerSession:
             and output_path.exists()
             and output_path.stat().st_size > 0
         ):
+            # Fetch ethos-u benchmark data from stdout
+            if not hasattr(FvpRunnerSession._run_once, "num_calls"):
+                FvpRunnerSession._run_once.num_calls = 0
+            stdout_log = f"stdout_{FvpRunnerSession._run_once.num_calls}.log"
+            with open(stdout_log, "w", encoding="utf-8") as stdout_log_file:
+                stdout_log_file.write(out)
+            FvpRunnerSession._run_once.num_calls += 1
+
             return np.fromfile(output_path, dtype=np.float32)
         hint = ""
         if "input size (" in out and "tensor size (" in out and "mismatch" in out:

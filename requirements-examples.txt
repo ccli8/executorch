@@ -4,4 +4,14 @@ datasets == 3.6.0 # 4.0.0 deprecates trust_remote_code and load scripts. For now
 timm == 1.0.7
 torchsr == 1.0.4
 torchtune @ git+https://github.com/pytorch/torchtune.git@6f2aa7254458145f99d7004cbd6ebc8e53a06404
-transformers == 5.0.0rc1
+# 5.0.0rc1 download failed
+transformers == 5.14.1
+
+# ASR (Conformer) model
+resampy==0.4.3
+soundfile==0.12.1
+conformer @ git+https://github.com/sooftware/conformer.git@b4e7d44944214db6e5912f92ff43d5ea1919eaa2
+
+# LLM/SmolLM2
+lm-eval
+accelerate

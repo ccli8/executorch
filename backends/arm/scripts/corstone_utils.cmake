@@ -187,9 +187,12 @@ function(configure_timing_adapters SYSTEM_CONFIG MEMORY_MODE)
       )
     endif()
   elseif(SYSTEM_CONFIG MATCHES "Ethos_U55_Deep_Embedded")
+    # BUGFIX: Duplicated, has done via add_corstone_subdirectory
+    #[[
     add_subdirectory(
       ${ETHOS_SDK_PATH}/core_platform/targets/corstone-300 target
     )
+    ]]
     set(TARGET_BOARD
         "corstone-300"
         PARENT_SCOPE
@@ -382,9 +385,12 @@ function(configure_timing_adapters SYSTEM_CONFIG MEMORY_MODE)
       )
     endif()
   elseif(SYSTEM_CONFIG MATCHES "Ethos_U85_SYS_DRAM_Low")
+    # BUGFIX: Duplicated, has done via add_corstone_subdirectory
+    #[[
     add_subdirectory(
       ${ETHOS_SDK_PATH}/core_platform/targets/corstone-320 target
     )
+    ]]
     set(TARGET_BOARD
         "corstone-320"
         PARENT_SCOPE
