@@ -22,9 +22,9 @@ source "${script_dir}/utils.sh"
 
 function gcc_select_toolchain() {
     if [[ "${ARCH}" == "x86_64" ]] ; then
-        toolchain_url="https://developer.arm.com/-/media/Files/downloads/gnu/15.2.rel1/binrel/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-eabi.tar.xz"
-        toolchain_dir="arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-eabi"
-        toolchain_md5_checksum="da62bef8821e7fc2a9b5d023871036e0"
+        toolchain_url="https://gitlab.arm.com/api/v4/projects/tooling%2Fgnu-toolchains-for-arm/packages/generic/gnu-toolchain/15.3.rel1/arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi.tar.xz"
+        toolchain_dir="arm-gnu-toolchain-15.3.rel1-x86_64-arm-none-eabi"
+        toolchain_md5_checksum="bbe1e4bf65591692ed93cd19706c93af"
         toolchain_archive="${toolchain_dir}.tar.xz"
     elif [[ "${ARCH}" == "aarch64" ]] || [[ "${ARCH}" == "arm64" ]] ; then
         if [[ "${OS}" == "Darwin" ]]; then
